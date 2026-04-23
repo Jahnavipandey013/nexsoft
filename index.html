@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexVault — Premium Tech & Gadgets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======== ANNOUNCEMENT BAR ======== -->
+<div class="announce-bar" id="announceBar">
+  <div class="announce-track">
+    <span>🚀 Free Shipping on orders above ₹999</span>
+    <span class="announce-sep">•</span>
+    <span>Use code <strong>NEXVAULT10</strong> for 10% Off</span>
+    <span class="announce-sep">•</span>
+    <span>Easy 30-Day Returns — No Questions Asked</span>
+    <span class="announce-sep">•</span>
+    <span>🚀 Free Shipping on orders above ₹999</span>
+    <span class="announce-sep">•</span>
+    <span>Use code <strong>NEXVAULT10</strong> for 10% Off</span>
+    <span class="announce-sep">•</span>
+    <span>Easy 30-Day Returns — No Questions Asked</span>
+  </div>
+  <button class="announce-close" onclick="document.getElementById('announceBar').style.display='none'">✕</button>
+</div>
+
+<!-- ======== HEADER ======== -->
+<header id="siteHeader">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">N</div>
+      <span>Nex<strong>Vault</strong></span>
+    </a>
+
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search for products, brands and more...">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <nav class="main-nav">
+      <a href="#collections">Shop</a>
+      <a href="#products">Bestsellers</a>
+      <a href="#featured">Deals</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- USER / LOGIN AREA -->
+      <div class="user-area" id="userArea">
+        <button class="user-btn" id="userBtn" onclick="handleUserBtnClick()">
+          <span class="btn-icon">👤</span>
+          <span class="btn-label" id="userBtnLabel">Login</span>
+        </button>
+      </div>
+
+      <button class="wishlist-btn" onclick="showWishlist()">
+        <span class="btn-icon">♡</span>
+        <span class="btn-label">Wishlist</span>
+        <span class="wishlist-count badge" id="wishlistCount">0</span>
+      </button>
+      <button class="cart-btn" onclick="openCart()">
+        <span class="btn-icon">🛒</span>
+        <span class="btn-label">Cart</span>
+        <span class="cart-count badge" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Category Nav -->
+  <div class="cat-nav">
+    <div class="cat-nav-inner">
+      <a href="#" class="cat-link active">All</a>
+      <a href="#" class="cat-link">🎧 Audio</a>
+      <a href="#" class="cat-link">⚡ Charging</a>
+      <a href="#" class="cat-link">💡 Smart Home</a>
+      <a href="#" class="cat-link">🖥️ Desk Setup</a>
+      <a href="#" class="cat-link">📱 Mobile</a>
+      <a href="#" class="cat-link">🎮 Gaming</a>
+      <a href="#" class="cat-link">⌚ Wearables</a>
+      <a href="#" class="cat-link">🔌 Cables & Hubs</a>
+    </div>
+  </div>
+</header>
+
+<!-- ======== MOBILE NAV DRAWER ======== -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMenu()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-header">
+    <span class="logo"><div class="logo-icon">N</div><span>Nex<strong>Vault</strong></span></span>
+    <button class="drawer-close" onclick="toggleMenu()">✕</button>
+  </div>
+  <div class="drawer-search">
+    <input type="text" placeholder="Search products...">
+  </div>
+  <div class="drawer-links">
+    <a href="#collections" onclick="toggleMenu()">🛍️ Shop All Categories</a>
+    <a href="#products" onclick="toggleMenu()">🔥 Bestsellers</a>
+    <a href="#featured" onclick="toggleMenu()">⚡ Today's Deals</a>
+    <a href="#collections" onclick="toggleMenu()">🎧 Audio & Earbuds</a>
+    <a href="#collections" onclick="toggleMenu()">💡 Smart Home</a>
+    <a href="#collections" onclick="toggleMenu()">⚡ Charging Tech</a>
+    <a href="#collections" onclick="toggleMenu()">🖥️ Desk Setup</a>
+    <a href="#" onclick="toggleMenu()">📞 Contact Us</a>
+  </div>
+  <div class="drawer-bottom">
+    <div class="drawer-stat"><span>12K+</span> Happy Customers</div>
+    <div class="drawer-stat"><span>4.9★</span> Avg Rating</div>
+    <div class="drawer-stat"><span>200+</span> Products</div>
+  </div>
+</div>
+
+<!-- ======== AUTH MODAL (Login / Signup) ======== -->
+<div class="auth-overlay" id="authOverlay" onclick="closeAuthModal(event)">
+  <div class="auth-box" id="authBox">
+    <button class="auth-close" onclick="closeAuthModal(null, true)">✕</button>
+
+    <!-- LOGIN PANEL -->
+    <div class="auth-panel" id="loginPanel">
+      <div class="auth-logo"><div class="logo-icon">N</div><span>Nex<strong>Vault</strong></span></div>
+      <h2 class="auth-title">Welcome Back 👋</h2>
+      <p class="auth-sub">Login to access your orders, wishlist & cart</p>
+      <div class="auth-form">
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com">
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password">
+        </div>
+        <div id="loginError" class="auth-error"></div>
+        <button class="auth-btn-primary" onclick="handleLogin()">Login to NexVault →</button>
+        <div class="auth-divider"><span>or</span></div>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="switchToSignup()">Create one free →</a></p>
+      </div>
+    </div>
+
+    <!-- SIGNUP PANEL -->
+    <div class="auth-panel" id="signupPanel" style="display:none">
+      <div class="auth-logo"><div class="logo-icon">N</div><span>Nex<strong>Vault</strong></span></div>
+      <h2 class="auth-title">Create Account 🚀</h2>
+      <p class="auth-sub">Join 12,000+ happy customers today</p>
+      <div class="auth-form">
+        <div class="auth-field">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Rahul Sharma">
+        </div>
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com">
+        </div>
+        <div class="auth-field">
+          <label>Phone Number</label>
+          <input type="tel" id="signupPhone" placeholder="9876543210">
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="Min 6 characters">
+        </div>
+        <div id="signupError" class="auth-error"></div>
+        <button class="auth-btn-primary" onclick="handleSignup()">Create Account →</button>
+        <div class="auth-divider"><span>or</span></div>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchToLogin()">Login here →</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== CART SIDEBAR ======== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart <span id="cartItemCount">(0 items)</span></h3>
+    <button onclick="closeCart()" class="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <a href="#products" onclick="closeCart()" class="btn-shop-now">Shop Now →</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">₹0</span>
+    </div>
+    <div class="cart-shipping-note">🚚 Free shipping on this order!</div>
+    <button class="btn-checkout" onclick="proceedToCheckout()">Proceed to Checkout →</button>
+    <button class="btn-continue" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ======== PAYMENT PAGE OVERLAY ======== -->
+<div class="payment-overlay" id="paymentOverlay">
+  <div class="payment-page" id="paymentPage">
+    <div class="payment-header">
+      <button class="payment-back" onclick="closePayment()">← Back to Cart</button>
+      <div class="payment-logo"><div class="logo-icon">N</div><span>Nex<strong>Vault</strong></span></div>
+      <div class="payment-secure">🔒 Secure Checkout</div>
+    </div>
+
+    <div class="payment-body">
+      <!-- LEFT: Order Summary -->
+      <div class="payment-left">
+        <div class="payment-section">
+          <h3 class="payment-section-title">📦 Order Summary</h3>
+          <div id="paymentOrderItems"></div>
+          <div class="payment-order-total">
+            <div class="pot-row"><span>Subtotal</span><span id="payTotalAmount">₹0</span></div>
+            <div class="pot-row"><span>Shipping</span><span class="green-text">FREE 🎉</span></div>
+            <div class="pot-row pot-grand"><span>Total</span><span id="payGrandTotal">₹0</span></div>
+          </div>
+        </div>
+
+        <div class="payment-section">
+          <h3 class="payment-section-title">🏠 Delivery Address</h3>
+          <div class="address-form">
+            <div class="addr-row">
+              <input type="text" id="addrName" placeholder="Full Name *">
+              <input type="tel" id="addrPhone" placeholder="Phone Number *">
+            </div>
+            <input type="text" id="addrLine1" placeholder="Address Line 1 *">
+            <input type="text" id="addrLine2" placeholder="Address Line 2 (optional)">
+            <div class="addr-row">
+              <input type="text" id="addrCity" placeholder="City *">
+              <input type="text" id="addrPin" placeholder="PIN Code *">
+            </div>
+            <select id="addrState">
+              <option value="">Select State *</option>
+              <option>Punjab</option><option>Maharashtra</option><option>Delhi</option>
+              <option>Karnataka</option><option>Gujarat</option><option>Rajasthan</option>
+              <option>Tamil Nadu</option><option>Uttar Pradesh</option><option>West Bengal</option>
+              <option>Telangana</option><option>Kerala</option><option>Haryana</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Payment Methods -->
+      <div class="payment-right">
+        <div class="payment-section">
+          <h3 class="payment-section-title">💳 Payment Method</h3>
+
+          <div class="pay-methods">
+            <!-- UPI -->
+            <div class="pay-method-card active" id="pm-upi" onclick="selectPayMethod('upi')">
+              <div class="pm-header">
+                <div class="pm-radio active" id="pr-upi"></div>
+                <div class="pm-icon">📱</div>
+                <div class="pm-title">UPI Payment</div>
+                <div class="pm-badges"><span>GPay</span><span>PhonePe</span><span>Paytm</span></div>
+              </div>
+              <div class="pm-body" id="pmb-upi">
+                <input type="text" id="upiId" placeholder="Enter UPI ID (eg. name@upi)" class="pm-input">
+                <div class="upi-apps">
+                  <div class="upi-app" onclick="setUpiApp('GPay')">
+                    <div class="upi-app-icon">G</div><span>GPay</span>
+                  </div>
+                  <div class="upi-app" onclick="setUpiApp('PhonePe')">
+                    <div class="upi-app-icon" style="background:#5f3dc4;">P</div><span>PhonePe</span>
+                  </div>
+                  <div class="upi-app" onclick="setUpiApp('Paytm')">
+                    <div class="upi-app-icon" style="background:#00baf2;">₹</div><span>Paytm</span>
+                  </div>
+                  <div class="upi-app" onclick="setUpiApp('BHIM')">
+                    <div class="upi-app-icon" style="background:#ff6b35;">B</div><span>BHIM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD -->
+            <div class="pay-method-card" id="pm-card" onclick="selectPayMethod('card')">
+              <div class="pm-header">
+                <div class="pm-radio" id="pr-card"></div>
+                <div class="pm-icon">💳</div>
+                <div class="pm-title">Debit / Credit Card</div>
+                <div class="pm-badges"><span>VISA</span><span>Mastercard</span><span>RuPay</span></div>
+              </div>
+              <div class="pm-body" id="pmb-card" style="display:none">
+                <input type="text" id="cardNum" placeholder="Card Number (16 digits)" class="pm-input" maxlength="19" oninput="formatCardNumber(this)">
+                <input type="text" id="cardName" placeholder="Cardholder Name" class="pm-input">
+                <div class="addr-row">
+                  <input type="text" id="cardExpiry" placeholder="MM / YY" class="pm-input" maxlength="7" oninput="formatExpiry(this)">
+                  <input type="text" id="cardCvv" placeholder="CVV" class="pm-input" maxlength="3">
+                </div>
+                <div class="card-logos">
+                  <span class="pay-chip">VISA</span>
+                  <span class="pay-chip">Mastercard</span>
+                  <span class="pay-chip">RuPay</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- NET BANKING -->
+            <div class="pay-method-card" id="pm-netbank" onclick="selectPayMethod('netbank')">
+              <div class="pm-header">
+                <div class="pm-radio" id="pr-netbank"></div>
+                <div class="pm-icon">🏦</div>
+                <div class="pm-title">Net Banking</div>
+                <div class="pm-badges"><span>All Banks</span></div>
+              </div>
+              <div class="pm-body" id="pmb-netbank" style="display:none">
+                <select class="pm-input" id="bankSelect">
+                  <option value="">Select Your Bank</option>
+                  <option>State Bank of India</option>
+                  <option>HDFC Bank</option>
+                  <option>ICICI Bank</option>
+                  <option>Axis Bank</option>
+                  <option>Kotak Mahindra Bank</option>
+                  <option>Punjab National Bank</option>
+                  <option>Bank of Baroda</option>
+                  <option>Canara Bank</option>
+                  <option>Other Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- COD -->
+            <div class="pay-method-card" id="pm-cod" onclick="selectPayMethod('cod')">
+              <div class="pm-header">
+                <div class="pm-radio" id="pr-cod"></div>
+                <div class="pm-icon">💵</div>
+                <div class="pm-title">Cash on Delivery</div>
+                <div class="pm-badges"><span>₹40 extra</span></div>
+              </div>
+              <div class="pm-body" id="pmb-cod" style="display:none">
+                <p style="font-size:13px;color:var(--ink-light);">Pay ₹40 extra as COD handling charges. Pay cash when your order arrives.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="paymentError" class="auth-error" style="margin-top:12px;"></div>
+
+          <button class="btn-pay-now" onclick="placeOrder()" id="payNowBtn">
+            🔒 Place Order & Pay <span id="payBtnAmount">₹0</span>
+          </button>
+
+          <div class="payment-trust-row">
+            <span>🔒 SSL Secure</span>
+            <span>🏆 100% Genuine</span>
+            <span>🔄 Easy Returns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== PAYMENT DOWN NOTICE ======== -->
+<div class="modal-overlay" id="paymentDownModal" onclick="closePaymentDownModal(event)">
+  <div class="modal-box payment-down-box">
+    <div class="pdown-icon">🛠️</div>
+    <h2 class="pdown-title">Payment Temporarily Unavailable</h2>
+    <p class="pdown-msg">We're sorry! Our payment gateway is currently undergoing maintenance. Please try again in a little while.</p>
+    <div class="pdown-info">
+      <span>🔧 Admin has taken payment offline</span>
+    </div>
+    <div class="pdown-actions">
+      <button class="pdown-retry" onclick="closePaymentDownModal(null, true)">Got it, I'll try later</button>
+      <button class="pdown-cod" onclick="tryCoD()">Try Cash on Delivery</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== ORDER SUCCESS ======== -->
+<div class="modal-overlay" id="orderSuccessModal">
+  <div class="modal-box order-success-box">
+    <div class="success-anim">✅</div>
+    <h2 class="success-title">Order Placed Successfully! 🎉</h2>
+    <p class="success-msg">Thank you for shopping with NexVault! Your order has been confirmed and will be dispatched soon.</p>
+    <div class="success-order-id" id="successOrderId">Order #NV-000000</div>
+    <div class="success-items" id="successItemsList"></div>
+    <button class="auth-btn-primary" onclick="closeOrderSuccess()" style="margin-top:20px;">Continue Shopping →</button>
+  </div>
+</div>
+
+<!-- ======== ADMIN PANEL ======== -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <div class="admin-title-row">
+        <div class="admin-logo"><div class="logo-icon">N</div><span>Admin Panel</span></div>
+        <button class="admin-close" onclick="closeAdmin()">✕ Close</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('orders', this)">📦 Order History</button>
+        <button class="admin-tab" onclick="switchAdminTab('users', this)">👥 All Users</button>
+        <button class="admin-tab" onclick="switchAdminTab('carts', this)">🛒 User Carts</button>
+        <button class="admin-tab" onclick="switchAdminTab('wishlists', this)">❤️ Wishlists</button>
+        <button class="admin-tab" onclick="switchAdminTab('settings', this)">⚙️ Settings</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+      <!-- ORDERS TAB -->
+      <div class="admin-tab-content active" id="tab-orders">
+        <div class="admin-section-header">
+          <h3>All Orders</h3>
+          <div class="admin-stats-row">
+            <div class="admin-stat-card"><div class="asc-num" id="adminTotalOrders">0</div><div class="asc-label">Total Orders</div></div>
+            <div class="admin-stat-card"><div class="asc-num" id="adminTotalRevenue">₹0</div><div class="asc-label">Total Revenue</div></div>
+          </div>
+        </div>
+        <div id="adminOrdersList" class="admin-list"></div>
+      </div>
+
+      <!-- USERS TAB -->
+      <div class="admin-tab-content" id="tab-users">
+        <div class="admin-section-header"><h3>Registered Users</h3></div>
+        <div id="adminUsersList" class="admin-list"></div>
+      </div>
+
+      <!-- CARTS TAB -->
+      <div class="admin-tab-content" id="tab-carts">
+        <div class="admin-section-header"><h3>User Carts (Active)</h3></div>
+        <div id="adminCartsList" class="admin-list"></div>
+      </div>
+
+      <!-- WISHLISTS TAB -->
+      <div class="admin-tab-content" id="tab-wishlists">
+        <div class="admin-section-header"><h3>User Wishlists</h3></div>
+        <div id="adminWishlistsList" class="admin-list"></div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="admin-tab-content" id="tab-settings">
+        <div class="admin-section-header"><h3>Store Settings</h3></div>
+        <div class="admin-settings">
+          <div class="setting-card">
+            <div class="setting-info">
+              <div class="setting-title">💳 Payment Gateway</div>
+              <div class="setting-desc">Enable or disable online payments. When disabled, customers will see a maintenance message.</div>
+            </div>
+            <div class="setting-toggle-wrap">
+              <span id="paymentStatusLabel" class="status-label status-on">ONLINE</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="paymentToggle" checked onchange="togglePaymentGateway(this)">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="setting-card">
+            <div class="setting-info">
+              <div class="setting-title">🚚 Free Shipping Threshold</div>
+              <div class="setting-desc">Currently set to ₹999. Orders above this get free shipping.</div>
+            </div>
+            <div class="setting-toggle-wrap">
+              <span class="status-label status-on">₹999</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== HERO ======== -->
+<section class="hero" id="hero">
+  <div class="hero-left reveal">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      New Arrivals 2026
+    </div>
+    <h1>
+      Next-Gen Tech<br>
+      For <em class="hero-italic">Modern</em> Lives
+    </h1>
+    <p>Discover carefully curated gadgets that solve real problems. Wireless, smart, and built for the way you live.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">
+        <span>Shop Bestsellers</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#collections" class="btn-secondary">Browse Collections</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12K<span>+</span></div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num">4.9<span>★</span></div>
+        <div class="stat-label">Avg. Rating</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Products</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right reveal">
+    <div class="hero-card-main">
+      <div class="hero-card-badge">⚡ Featured Drop</div>
+      <div class="hero-product-img">🎧</div>
+      <div class="hero-card-info">
+        <div class="hero-card-name">ProAir X5 Earbuds</div>
+        <div class="hero-card-sub">ANC · 40hr battery · IPX5</div>
+        <div class="hero-card-price-row">
+          <span class="hero-price">₹2,999</span>
+          <span class="hero-price-old">₹5,499</span>
+          <span class="hero-price-tag">45% OFF</span>
+        </div>
+        <button class="btn-hero-cart" onclick="addToCart(this,'ProAir X5 Earbuds',2999,'🎧')">Add to Cart</button>
+      </div>
+      <div class="float-chip chip-a">⭐ 4.9 · 2.1k reviews</div>
+      <div class="float-chip chip-b">✅ In Stock · Ships Today</div>
+    </div>
+
+    <div class="hero-side-cards">
+      <div class="hero-mini-card" onclick="addToCart(this,'MagCharge Pad',1799,'⚡')">
+        <span class="mini-emoji">⚡</span>
+        <div>
+          <div class="mini-name">MagCharge 3-in-1</div>
+          <div class="mini-price">₹1,799 <s>₹2,999</s></div>
+        </div>
+        <span class="mini-add">+</span>
+      </div>
+      <div class="hero-mini-card" onclick="addToCart(this,'Smart LED Strip',899,'💡')">
+        <span class="mini-emoji">💡</span>
+        <div>
+          <div class="mini-name">NexStrip RGB LED</div>
+          <div class="mini-price">₹899 <s>₹1,499</s></div>
+        </div>
+        <span class="mini-add">+</span>
+      </div>
+      <div class="hero-mini-card" onclick="addToCart(this,'GripMount Car Holder',799,'📱')">
+        <span class="mini-emoji">📱</span>
+        <div>
+          <div class="mini-name">GripMount MagSafe</div>
+          <div class="mini-price">₹799 <s>₹1,299</s></div>
+        </div>
+        <span class="mini-add">+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== TRUST BAR ======== -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">🚚</div>
+      <div>
+        <strong>Free Shipping</strong>
+        <span>Orders above ₹999</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🔄</div>
+      <div>
+        <strong>Easy Returns</strong>
+        <span>30-day policy</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div>
+      <div>
+        <strong>Secure Checkout</strong>
+        <span>SSL encrypted</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🏆</div>
+      <div>
+        <strong>Genuine Products</strong>
+        <span>Quality guaranteed</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🎯</div>
+      <div>
+        <strong>Curated Only</strong>
+        <span>Hand-picked quality</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== COLLECTIONS ======== -->
+<section class="collections reveal" id="collections">
+  <div class="section-header">
+    <div class="section-tag">Browse Collections</div>
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-sub">From everyday carry to smart home — find the tech that fits your lifestyle.</p>
+  </div>
+  <div class="collections-grid">
+    <div class="coll-card coll-large" style="--coll-color:#FF6B35;" onclick="filterAndScroll('Audio')">
+      <div class="coll-bg-emoji">🎧</div>
+      <div class="coll-content">
+        <div class="coll-pill">38 Products</div>
+        <h3>Audio &amp; Earbuds</h3>
+        <p>Wireless earbuds, headphones & speakers</p>
+        <div class="coll-cta">Shop Now <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="coll-card" style="--coll-color:#7C3AED;" onclick="filterAndScroll('Charging')">
+      <div class="coll-bg-emoji">⚡</div>
+      <div class="coll-content">
+        <div class="coll-pill">31 Products</div>
+        <h3>Charging Tech</h3>
+        <p>Fast chargers, power banks & pads</p>
+        <div class="coll-cta">Shop Now →</div>
+      </div>
+    </div>
+    <div class="coll-card" style="--coll-color:#059669;" onclick="filterAndScroll('Smart Home')">
+      <div class="coll-bg-emoji">💡</div>
+      <div class="coll-content">
+        <div class="coll-pill">24 Products</div>
+        <h3>Smart Home</h3>
+        <p>LED strips, smart bulbs & plugs</p>
+        <div class="coll-cta">Shop Now →</div>
+      </div>
+    </div>
+    <div class="coll-card" style="--coll-color:#DC2626;" onclick="filterAndScroll('Desk Setup')">
+      <div class="coll-bg-emoji">🖥️</div>
+      <div class="coll-content">
+        <div class="coll-pill">19 Products</div>
+        <h3>Desk Setup</h3>
+        <p>Monitors, mounts & peripherals</p>
+        <div class="coll-cta">Shop Now →</div>
+      </div>
+    </div>
+    <div class="coll-card" style="--coll-color:#D97706;" onclick="filterAndScroll('Mobile')">
+      <div class="coll-bg-emoji">📱</div>
+      <div class="coll-content">
+        <div class="coll-pill">45 Products</div>
+        <h3>Mobile Accessories</h3>
+        <p>Cases, mounts & more</p>
+        <div class="coll-cta">Shop Now →</div>
+      </div>
+    </div>
+    <div class="coll-card" style="--coll-color:#0284C7;" onclick="filterAndScroll('Gaming')">
+      <div class="coll-bg-emoji">🎮</div>
+      <div class="coll-content">
+        <div class="coll-pill">22 Products</div>
+        <h3>Gaming Gear</h3>
+        <p>Controllers, mics & headsets</p>
+        <div class="coll-cta">Shop Now →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== BESTSELLING PRODUCTS ======== -->
+<section class="products-section reveal" id="products">
+  <div class="section-header">
+    <div class="section-tag">Top Sellers</div>
+    <h2 class="section-title">Bestselling Products</h2>
+    <p class="section-sub">Tried, tested and loved by thousands of customers.</p>
+  </div>
+
+  <div class="product-filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('Audio', this)">🎧 Audio</button>
+    <button class="filter-btn" onclick="filterProducts('Charging', this)">⚡ Charging</button>
+    <button class="filter-btn" onclick="filterProducts('Smart Home', this)">💡 Smart Home</button>
+    <button class="filter-btn" onclick="filterProducts('Desk Setup', this)">🖥️ Desk</button>
+    <button class="filter-btn" onclick="filterProducts('Mobile', this)">📱 Mobile</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMoreProducts()">Load More Products <span>↓</span></button>
+  </div>
+</section>
+
+<!-- PRODUCT QUICK VIEW MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeProductModal()">✕</button>
+    <div class="modal-inner">
+      <div class="modal-img-side">
+        <div class="modal-big-img" id="modalEmoji"></div>
+        <div class="modal-img-thumbs">
+          <div class="thumb active"></div>
+          <div class="thumb"></div>
+          <div class="thumb"></div>
+        </div>
+      </div>
+      <div class="modal-info-side">
+        <div class="modal-badge" id="modalBadge"></div>
+        <div class="modal-cat" id="modalCat"></div>
+        <h2 class="modal-name" id="modalName"></h2>
+        <div class="modal-rating" id="modalRating"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-old" id="modalOld"></span>
+          <span class="modal-save" id="modalSave"></span>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-features" id="modalFeatures"></div>
+        <div class="modal-qty-row">
+          <span>Qty:</span>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(-1)">−</button>
+            <span id="qtyVal">1</span>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn-cart" id="modalCartBtn" onclick="addFromModal()">🛒 Add to Cart</button>
+          <button class="modal-btn-wish" id="modalWishBtn" onclick="toggleWishlistModal()">♡ Wishlist</button>
+        </div>
+        <div class="modal-trust">
+          <span>🚚 Free Shipping</span>
+          <span>🔄 Easy Returns</span>
+          <span>✅ Genuine Product</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== BENEFITS ======== -->
+<section class="benefits reveal">
+  <div class="section-header">
+    <div class="section-tag">Why NexVault</div>
+    <h2 class="section-title">Built Around You</h2>
+    <p class="section-sub">Every decision we make focuses on giving you the best possible experience.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="benefit-num">01</div>
+      <div class="benefit-icon">🎯</div>
+      <h4>Curated Selection</h4>
+      <p>Every product passes a strict quality check. No junk, no fakes — only products we'd buy ourselves.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-num">02</div>
+      <div class="benefit-icon">💰</div>
+      <h4>Best Price Guarantee</h4>
+      <p>We work directly with suppliers to offer premium tech at prices that don't make you cry.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-num">03</div>
+      <div class="benefit-icon">⚡</div>
+      <h4>Fast Dispatch</h4>
+      <p>Orders placed before 3 PM ship the same day. Because you shouldn't have to wait.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-num">04</div>
+      <div class="benefit-icon">🛡️</div>
+      <h4>Buyer Protection</h4>
+      <p>Full refund if anything's wrong. No arguments, no paperwork — just sorted instantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FEATURED PRODUCT ======== -->
+<section class="featured reveal" id="featured">
+  <div class="featured-inner">
+    <div class="featured-media">
+      <div class="featured-glow"></div>
+      <div class="featured-img-box">
+        <div class="featured-emoji">🎧</div>
+        <div class="featured-badge-float">Deal of the Week</div>
+      </div>
+      <div class="featured-spec-chips">
+        <div class="spec-chip">🔇 35dB ANC</div>
+        <div class="spec-chip">🔋 40hr Battery</div>
+        <div class="spec-chip">💧 IPX5 Water Proof</div>
+        <div class="spec-chip">📶 BT 5.3</div>
+      </div>
+    </div>
+    <div class="featured-content">
+      <div class="featured-eyebrow">🔥 Limited Time Offer</div>
+      <h2 class="featured-title">ProAir X5 — The Earbuds That Actually Deliver</h2>
+      <p class="featured-desc">Sick of earbuds that fall out, die quickly, or sound hollow? ProAir X5 was engineered for people who use audio gear all day — commuting, working, working out.</p>
+      <ul class="feature-checklist">
+        <li><span class="check">✓</span> Active Noise Cancellation — blocks up to 35dB</li>
+        <li><span class="check">✓</span> 40-hour total battery (10hr buds + 30hr case)</li>
+        <li><span class="check">✓</span> IPX5 waterproof — sweat and rain proof</li>
+        <li><span class="check">✓</span> Bluetooth 5.3 — stable connection, zero lag</li>
+        <li><span class="check">✓</span> Dual mic — crystal clear calls every time</li>
+      </ul>
+      <div class="featured-price-box">
+        <div class="fp-left">
+          <span class="fp-price">₹2,999</span>
+          <span class="fp-old">₹5,499</span>
+        </div>
+        <div class="fp-save">Save ₹2,500 (45% OFF)</div>
+      </div>
+      <div class="featured-cta">
+        <button class="btn-featured-cart" onclick="addToCart(this,'ProAir X5 Earbuds',2999,'🎧')">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-featured-wish" onclick="this.classList.toggle('wished'); this.textContent = this.classList.contains('wished') ? '❤️ Wishlisted' : '♡ Wishlist'">♡ Wishlist</button>
+      </div>
+      <div class="featured-trust">
+        <span>🚚 Free Delivery</span>
+        <span>🔄 30-Day Returns</span>
+        <span>🏆 Genuine Product</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== TESTIMONIALS ======== -->
+<section class="testimonials reveal">
+  <div class="section-header">
+    <div class="section-tag">Customer Reviews</div>
+    <h2 class="section-title">12,000+ Happy Customers</h2>
+    <p class="section-sub">Real people, real purchases. See what they're saying.</p>
+  </div>
+  <div class="testimonials-slider" id="testimonialSlider">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The ProAir X5 completely changed how I work from home. The ANC is incredible — I finally stopped hearing my neighbour's TV. Worth every rupee."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍💻</div>
+        <div>
+          <div class="testi-name">Arjun Mehta <span class="verified-badge">✓ Verified</span></div>
+          <div class="testi-handle">@arjun.dev · Mumbai</div>
+        </div>
+      </div>
+      <div class="testi-product">Bought: ProAir X5 Earbuds</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I was skeptical ordering tech online but packaging was perfect, product was genuine, and arrived in 2 days. NexVault has a customer for life."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🎨</div>
+        <div>
+          <div class="testi-name">Priya Sharma <span class="verified-badge">✓ Verified</span></div>
+          <div class="testi-handle">@priya.creates · Delhi</div>
+        </div>
+      </div>
+      <div class="testi-product">Bought: MagCharge 3-in-1 Pad</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The MagCharge pad is unreal. Phone, AirPods, and watch all on one pad — my desk finally looks clean. Delivery was faster than expected. 10/10."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍🎓</div>
+        <div>
+          <div class="testi-name">Rohan Kapoor <span class="verified-badge">✓ Verified</span></div>
+          <div class="testi-handle">@rohan.k · Bangalore</div>
+        </div>
+      </div>
+      <div class="testi-product">Bought: MagCharge 3-in-1 Pad</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Ordered the TurboBank on a Monday, got it Tuesday! 20000mAh charges my laptop and phone simultaneously. Absolutely solid build quality."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍💼</div>
+        <div>
+          <div class="testi-name">Sneha Patel <span class="verified-badge">✓ Verified</span></div>
+          <div class="testi-handle">@sneha.travels · Ahmedabad</div>
+        </div>
+      </div>
+      <div class="testi-product">Bought: TurboBank 20000mAh</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"NexStrip LEDs completely transformed my gaming setup. The app control is smooth, syncs to music perfectly. Got my friends to order too!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🧑‍💻</div>
+        <div>
+          <div class="testi-name">Karan Singh <span class="verified-badge">✓ Verified</span></div>
+          <div class="testi-handle">@karan.setup · Chandigarh</div>
+        </div>
+      </div>
+      <div class="testi-product">Bought: NexStrip RGB LED Strip</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">"Great customer support. My order had a minor issue and NexVault resolved it in hours with a replacement. That kind of service is rare these days."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🔬</div>
+        <div>
+          <div class="testi-name">Anjali Nair <span class="verified-badge">✓ Verified</span></div>
+          <div class="testi-handle">@anjali.n · Kochi</div>
+        </div>
+      </div>
+      <div class="testi-product">Bought: SilentClick Ergonomic Mouse</div>
+    </div>
+  </div>
+  <div class="slider-controls">
+    <button class="slider-btn" onclick="slideTestimonials(-1)">←</button>
+    <div class="slider-dots" id="sliderDots"></div>
+    <button class="slider-btn" onclick="slideTestimonials(1)">→</button>
+  </div>
+</section>
+
+<!-- ======== NEWSLETTER ======== -->
+<section class="newsletter reveal">
+  <div class="newsletter-inner">
+    <div class="nl-left">
+      <div class="nl-tag">📧 Stay Updated</div>
+      <h2>Get Early Access<br>to Deals</h2>
+      <p>Join 12,000+ tech enthusiasts who get exclusive drops, flash sales, and new arrivals before everyone else.</p>
+    </div>
+    <div class="nl-right">
+      <div class="nl-form-wrap" id="nlFormWrap">
+        <div class="nl-input-row">
+          <input type="email" id="nlEmail" placeholder="Enter your email address" class="nl-input">
+          <button class="nl-btn" onclick="subscribeEmail()">Subscribe →</button>
+        </div>
+        <p class="nl-note">No spam, ever. Unsubscribe anytime.</p>
+      </div>
+      <div class="nl-perks">
+        <div class="nl-perk">✅ Exclusive flash sales</div>
+        <div class="nl-perk">✅ New product alerts</div>
+        <div class="nl-perk">✅ Members-only discounts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer id="about">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo footer-logo">
+        <div class="logo-icon">N</div>
+        <span>Nex<strong>Vault</strong></span>
+      </a>
+      <p>Premium tech gadgets curated for modern living. We bring you the best innovations at prices that make sense.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+        <a href="#" class="social-btn" title="WhatsApp">💬</a>
+      </div>
+      <div class="footer-app">
+        <div class="app-badge">📱 Get the App — Coming Soon</div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <a href="#">All Products</a>
+      <a href="#">Audio &amp; Earbuds</a>
+      <a href="#">Smart Home</a>
+      <a href="#">Charging Tech</a>
+      <a href="#">Desk Setup</a>
+      <a href="#">Mobile Accessories</a>
+      <a href="#">Gaming Gear</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="#">FAQ</a>
+      <a href="#">Shipping &amp; Returns</a>
+      <a href="#">Track Your Order</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Warranty Claims</a>
+      <a href="#">Report a Problem</a>
+    </div>
+
+    <div class="footer-col" id="contact">
+      <h5>Company</h5>
+      <a href="#">About NexVault</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© Demo Submit by Janhvi Pandey.</p>
+    <div class="payment-methods">
+      <span class="pay-chip">VISA</span>
+      <span class="pay-chip">Mastercard</span>
+      <span class="pay-chip">UPI</span>
+      <span class="pay-chip">GPay</span>
+      <span class="pay-chip">PhonePe</span>
+      <span class="pay-chip">Paytm</span>
+      <span class="pay-chip">COD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======== TOAST NOTIFICATION ======== -->
+<div class="toast" id="toast"></div>
+
+<!-- ======== SCROLL TO TOP ======== -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
